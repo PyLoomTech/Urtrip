@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-forest: #174b3a;
+  --brand-forest-dark: #10372a;
+  --brand-forest-soft: #eef4f1;
+  --brand-gold: #d6ad45;
+  --brand-gold-dark: #85620a;
+  --brand-gold-light: #f0d57a;
+  --brand-gold-soft: #fbf6e8;
+  --surface-white: #ffffff;
+  --surface-subtle: #f7f9f8;
+  --ink-primary: #14221c;
+  --ink-secondary: #4a5b53;
+  --border-subtle: #dde5e0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest: var(--brand-forest);
+  --color-forest-dark: var(--brand-forest-dark);
+  --color-forest-soft: var(--brand-forest-soft);
+  --color-gold: var(--brand-gold);
+  --color-gold-dark: var(--brand-gold-dark);
+  --color-gold-light: var(--brand-gold-light);
+  --color-gold-soft: var(--brand-gold-soft);
+  --color-surface: var(--surface-white);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-secondary);
+  --color-border: var(--border-subtle);
+  --font-sans: var(--font-plus-jakarta), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }

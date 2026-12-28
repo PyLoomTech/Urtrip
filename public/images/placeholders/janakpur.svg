@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#174B3A"/>
+  <rect x="270" y="215" width="260" height="125" rx="6" fill="#FFFFFF" fill-opacity="0.92"/>
+  <polygon points="400,130 438,215 362,215" fill="#D6AD45"/>
+  <polygon points="315,165 340,215 290,215" fill="#D6AD45" fill-opacity="0.85"/>
+  <polygon points="485,165 510,215 460,215" fill="#D6AD45" fill-opacity="0.85"/>
+  <rect x="0" y="340" width="800" height="160" fill="#123C2E"/>
+  <text x="48" y="438" fill="#FFFFFF" font-family="sans-serif" font-size="30" font-weight="700">JANAKPUR</text>
+  <text x="48" y="468" fill="#D6AD45" font-family="sans-serif" font-size="16">Placeholder Visual — Replace via CMS Media Manager</text>
+</svg>
