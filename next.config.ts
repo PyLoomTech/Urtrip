@@ -70,6 +70,9 @@ function buildContentSecurityPolicy(): string {
 }
 
 const nextConfig: NextConfig = {
+  ...(process.env.NEXT_OUTPUT_STANDALONE === "true"
+    ? { output: "standalone" as const }
+    : {}),
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

@@ -105,3 +105,21 @@ docs/                             # Operations, deployment, DB, security & staff
 - `npm test` — Run Vitest unit, React Testing Library, SEO, security, and mocked integration tests (`50` tests)
 - `npm run test:e2e` — Run Playwright cross-browser and responsive device E2E tests (`7` projects)
 - `npm run verify:prod -- https://your-domain.com` — Run automated post-deployment smoke verification
+
+---
+
+## Running with Docker Compose
+
+Build and run the standalone production container on port `3000`:
+
+```bash
+docker compose up --build -d
+```
+
+For hot-reloading development in Docker (`web-dev` profile):
+
+```bash
+docker compose --profile dev up web-dev
+```
+
+Verify container health at [http://localhost:3000/api/health](http://localhost:3000/api/health). See [Installation & Environment Guide](docs/INSTALLATION_AND_ENV.md) for passing `NEXT_PUBLIC_*` build arguments and `.env.local` runtime variables.

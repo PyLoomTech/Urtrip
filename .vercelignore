@@ -5,3 +5,6 @@ playwright-report
 blob-report
 coverage
 .git
+Dockerfile
+docker-compose.yml
+.dockerignore

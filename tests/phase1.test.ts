@@ -123,12 +123,15 @@ describe("Phase 1: Seed Data & Schema Validation", () => {
   });
 
   it("validates enquiry input with Indian WhatsApp numbers and rejects invalid payloads", () => {
+    const futureTravelDate = new Date(Date.now() + 30 * 86_400_000)
+      .toISOString()
+      .slice(0, 10);
     const valid = enquiryInputSchema.safeParse({
       fullName: "Aarav Sharma",
       whatsappNumber: "+91 9876543210",
       travellingFrom: "Delhi",
       preferredDestination: "Kathmandu & Pokhara",
-      travelDate: "2026-12-20",
+      travelDate: futureTravelDate,
       numberOfTravellers: 4,
       estimatedBudgetInr: 75000,
       additionalRequirements: "Pure vegetarian meals preferred.",

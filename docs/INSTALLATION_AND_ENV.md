@@ -66,3 +66,22 @@ Validated at runtime by `src/lib/env.ts` (client-safe) and `src/lib/env.server.t
 - **Local Development:** Uses local `.env.local` pointing only to a development Supabase project (`http://localhost:3000`).
 - **Vercel Preview:** Uses staging Supabase credentials and preview deployment protection.
 - **Vercel Production:** Uses dedicated production Supabase credentials, verified production Resend domain, HTTPS `NEXT_PUBLIC_SITE_URL`, and `SUPER_ADMIN` TOTP MFA enforcement.
+
+---
+
+## 4. Running with Docker Compose
+
+The repository includes `Dockerfile`, `.dockerignore`, and `docker-compose.yml` using Next.js `standalone` output (`NEXT_OUTPUT_STANDALONE=true`, enabled automatically inside Docker builds without affecting Vercel builds).
+
+1. **Production Container (`web`)**
+   ```bash
+   docker compose up --build -d
+   ```
+   - Exposes `http://localhost:3000` (health check on `/api/health`).
+   - Reads runtime variables from `.env.local` when present (ignored safely if absent so fallback data works immediately).
+   - Export `NEXT_PUBLIC_*` variables in your shell or `.env` before building if baking Supabase/Analytics client configuration into the image.
+
+2. **Development Container (`web-dev` profile)**
+   ```bash
+   docker compose --profile dev up web-dev
+   ```
